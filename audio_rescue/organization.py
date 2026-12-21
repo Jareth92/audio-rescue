@@ -260,6 +260,7 @@ def build_plan(rows, root, legacy=None):
         if not src.is_file():
             entry.update(plan_status="REVIEW_SOURCE_MISSING", reason="Source no longer exists")
             continue
+        entry["source"] = str(src)
         if row["status"] != "HIT":
             entry.update(plan_status="KEEP_UNRESOLVED", reason="No confirmed usable track candidate")
             continue

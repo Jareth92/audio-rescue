@@ -14,7 +14,7 @@ from audio_rescue import organization,move_manifest,inventory
 
 def run_demo(quiet=False):
     with TemporaryDirectory(prefix="audio-rescue-demo-") as folder:
-        base=Path(folder);root=base/"music";reports=base/"reports"
+        base=Path(folder).resolve();root=base/"music";reports=base/"reports"
         review=root/"_REVISAR";artist=root/"Demo Artist"
         review.mkdir(parents=True);artist.mkdir();(root/"_VARIOS").mkdir()
         reports.mkdir()
@@ -32,11 +32,19 @@ def run_demo(quiet=False):
             w.writerow(dict(query=str(held),status="NO_MATCH",review_action="KEEP_UNRESOLVED",
                              evidence="UNRESOLVED"))
         def stage(function,args):
+            output = io.StringIO()
             if quiet:
-                with contextlib.redirect_stdout(io.StringIO()):
-                    code=function(args)
-            else:code=function(args)
-            if code:raise RuntimeError(f"Demo stage failed: {function.__module__}")
+                with contextlib.redirect_stdout(output):
+                    code = function(args)
+            else:
+                code = function(args)
+            if code:
+                raise RuntimeError(
+                    f"Demo stage failed: {function.__module__}\n"
+                    f"Arguments: {args}\n"
+                    f"Exit code: {code}\n"
+                    f"Output:\n{output.getvalue()}"
+                )
         stage(organization.main,["--root",str(root),"--review",str(csv_path),"--report-dir",str(reports)])
         manifest=next(reports.glob("organization_plan_*.json"))
         common=["--root",str(root),"--plan",str(manifest),"--scope","all"]

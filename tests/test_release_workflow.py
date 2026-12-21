@@ -25,7 +25,7 @@ class ReleaseWorkflowTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.base=Path(self.tmp.name)
+        self.base=Path(self.tmp.name).resolve()
         self.root=self.base/"music";self.root.mkdir()
         for name in ["Artist","_VARIOS","_REVISAR","_DANADOS","_FRAGMENTOS"]:
             (self.root/name).mkdir()

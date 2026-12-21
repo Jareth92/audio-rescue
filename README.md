@@ -112,7 +112,21 @@ Version 1.0.0 is prepared from RC2, which passed all 200 tests and the offline d
 
 The final cache backfill inserted 185 new rows, reported five calculation failures and passed the SQLite integrity check. The 28 unresolved identities and damaged/fragmented files remain preserved. No claim is made that every original USB file or song was recovered.
 
-GitHub-hosted CI is configured but has not yet been executed.
+GitHub-hosted CI has passed on Ubuntu and Windows with Python 3.12 and 3.13.
+
+### Version 1.0.1
+
+This maintenance release fixes Windows short-path alias
+inconsistencies and adds dedicated regression tests.
+
+- 202 tests passed locally on Windows with Python 3.13.
+- CI validated on Ubuntu and Windows with Python 3.12 and 3.13.
+- Synthetic end-to-end demo with verified rollback.
+- Existing safety and integrity checks remain enforced.
+
+Legacy manifests with noncanonical Windows paths may still
+be rejected during rollback. Preserve the original manifest
+and execution journal; do not edit them manually.
 
 ## License
 
