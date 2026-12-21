@@ -112,11 +112,7 @@ Version 1.0.0 is prepared from RC2, which passed all 200 tests and the offline d
 
 The final cache backfill inserted 185 new rows, reported five calculation failures and passed the SQLite integrity check. The 28 unresolved identities and damaged/fragmented files remain preserved. No claim is made that every original USB file or song was recovered.
 
-GitHub-hosted CI is configured but has not yet been executed.
-
-## License
-
-[MIT](LICENSE) for the project source and documentation. No private music or third-party audio recordings are distributed.
+GitHub-hosted CI has passed on Ubuntu and Windows with Python 3.12 and 3.13.
 
 ### Version 1.0.1
 
@@ -132,3 +128,6 @@ Legacy manifests with noncanonical Windows paths may still
 be rejected during rollback. Preserve the original manifest
 and execution journal; do not edit them manually.
 
+## License
+
+[MIT](LICENSE) for the project source and documentation. No private music or third-party audio recordings are distributed.
