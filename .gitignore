@@ -1,0 +1,45 @@
+# Private inputs and evidence
+cache/
+reports/
+private/
+data/
+downloads/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.aac
+*.wma
+*.aiff
+*.img
+*.dd
+*.iso
+*.zip
+.env
+.env.*
+*.pem
+*.key
+credentials*
+secrets*
+# Local Python data
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+# IDE/system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

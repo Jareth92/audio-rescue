@@ -1,0 +1,3 @@
+query,status,review_action,evidence,flags,artist,title,duration_seconds
+D:/Music/_REVISAR/synthetic_001.mp3,HIT,SUPPORTED_CANDIDATE,TWO_EXCERPTS_AGREE,,Demo Artist,Demo Track,0
+D:/Music/_REVISAR/synthetic_unknown.mp3,NO_MATCH,KEEP_UNRESOLVED,UNRESOLVED,,,,
