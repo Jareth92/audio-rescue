@@ -117,3 +117,18 @@ GitHub-hosted CI is configured but has not yet been executed.
 ## License
 
 [MIT](LICENSE) for the project source and documentation. No private music or third-party audio recordings are distributed.
+
+### Version 1.0.1
+
+This maintenance release fixes Windows short-path alias
+inconsistencies and adds dedicated regression tests.
+
+- 202 tests passed locally on Windows with Python 3.13.
+- CI validated on Ubuntu and Windows with Python 3.12 and 3.13.
+- Synthetic end-to-end demo with verified rollback.
+- Existing safety and integrity checks remain enforced.
+
+Legacy manifests with noncanonical Windows paths may still
+be rejected during rollback. Preserve the original manifest
+and execution journal; do not edit them manually.
+

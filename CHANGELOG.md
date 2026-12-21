@@ -1,5 +1,24 @@
 # Changes
 
+## 1.0.1 - 2026-12-21
+
+### Fixed
+- Canonicalize Windows filesystem paths in generated manifests.
+- Resolve temporary paths consistently in the demo and tests.
+- Improve diagnostics for failed demo stages.
+
+### Testing and CI
+- Add two regression tests for Windows 8.3 path aliases.
+- Validate Python 3.12 and 3.13 on Ubuntu and Windows.
+- Update GitHub Actions dependencies and disable matrix fail-fast.
+- Pass all 202 tests locally on Windows with Python 3.13.
+
+### Compatibility
+- Legacy manifests containing noncanonical Windows paths may
+  still be blocked during rollback.
+- Existing manifest and journal integrity checks remain enforced.
+- No automatic migration of legacy manifests is performed.
+
 ## 1.0.0 — 2026-12-21
 
 - RC2 was validated on Windows with 200 passing tests and a successful offline demonstration.
